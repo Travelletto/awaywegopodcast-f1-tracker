@@ -101,8 +101,8 @@ const RACES = [
   { id: 20, name: '🇲🇽 Mexican Grand Prix',       location: 'Mexico City', dates: 'Oct 30-Nov 1', sprint: false, qualiLock: '2026-10-31T22:00:00Z' },
   { id: 21, name: '🇧🇷 Brazilian Grand Prix',     location: 'Sao Paulo',   dates: 'Nov 6-8',    sprint: false, qualiLock: '2026-11-07T17:00:00Z' },
   { id: 22, name: '🇺🇸 Las Vegas Grand Prix',     location: 'Las Vegas',   dates: 'Nov 19-21',  sprint: false, qualiLock: '2026-11-21T05:00:00Z' },
-  { id: 23, name: '🇶🇦 Qatar Grand Prix',         location: 'Lusail',      dates: 'Nov 27-29',  sprint: false, qualiLock: '2026-11-28T13:00:00Z' },
-  { id: 24, name: '🇦🇪 Abu Dhabi Grand Prix',     location: 'Yas Marina',  dates: 'Dec 4-6',    sprint: false, qualiLock: '2026-12-05T12:00:00Z' }
+  { id: 23, name: '🇶🇦 Qatar Grand Prix',         location: 'Lusail',      dates: 'Nov 27-29',  sprint: false, qualiLock: '2026-11-28T17:00:00Z' },
+  { id: 24, name: '🇦🇪 Abu Dhabi Grand Prix',     location: 'Yas Marina',  dates: 'Dec 4-6',    sprint: false, qualiLock: '2026-12-05T13:00:00Z' }
 ];
 
 // ── Email Helper (SendGrid) ──
