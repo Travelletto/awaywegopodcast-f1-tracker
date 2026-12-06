@@ -152,6 +152,20 @@ async function sendPasswordResetEmail(email, resetToken, username, baseUrl) {
   }
 }
 
+// ── Temporary late-entry exemption (Abu Dhabi GP only, remove after the race) ──
+const LATE_ENTRY = {
+  raceId: 24,
+  until: '2026-12-06T12:00:00Z',
+  usernames: ['travelletto', 'it must be the water']
+};
+
+function hasLateEntry(user, raceId) {
+  if (!user || !user.username || raceId !== LATE_ENTRY.raceId) return false;
+  if (new Date(LATE_ENTRY.until) <= new Date()) return false;
+  const name = String(user.username).trim().replace(/\s+/g, ' ').toLowerCase();
+  return LATE_ENTRY.usernames.includes(name);
+}
+
 // ── Auth Middleware ──
 
 function authMiddleware(req, res, next) {
@@ -185,9 +199,11 @@ app.get('/api/data', (req, res) => {
     resultsMap[r.race_id][r.result_type] = { p1: r.p1, p2: r.p2, p3: r.p3 };
   }
   const now = new Date();
+  const dataToken = req.cookies.f1tracker_token;
+  const dataUser = dataToken ? db.getUserByToken(dataToken) : null;
   const racesWithStatus = RACES.map(race => {
     const raceResult = resultsMap[race.id];
-    const raceLocked = new Date(race.qualiLock) <= now;
+    const raceLocked = new Date(race.qualiLock) <= now && !hasLateEntry(dataUser, race.id);
     let sprintLocked = false;
     if (race.sprint) {
       sprintLocked = new Date(race.sprintQualiLock) <= now;
@@ -405,7 +421,7 @@ app.post('/api/predictions/:raceId', authMiddleware, (req, res) => {
     return res.status(400).json({ error: 'This race does not have a sprint' });
   }
   const now = new Date();
-  if (type === 'race' && new Date(race.qualiLock) <= now) {
+  if (type === 'race' && new Date(race.qualiLock) <= now && !hasLateEntry(req.user, raceId)) {
     return res.status(403).json({ error: 'Predictions are locked for this race' });
   }
   if (type === 'sprint' && new Date(race.sprintQualiLock) <= now) {
